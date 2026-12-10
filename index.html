@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050608">
+<title>TikTok видео рандомное</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050608;color:#d9f7ff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  body{display:grid;place-items:center}
+  .bg{position:fixed;inset:0;background:
+    radial-gradient(ellipse at 50% 45%,rgba(0,170,255,.13),transparent 52%),
+    linear-gradient(rgba(0,255,190,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,190,.035) 1px,transparent 1px);
+    background-size:auto,32px 32px,32px 32px;animation:drift 18s linear infinite}
+  @keyframes drift{to{background-position:0 32px,0 32px,32px 0}}
+  .phone{position:fixed;left:50%;top:48%;transform:translate(-50%,-50%);width:min(54vw,270px);opacity:.075;filter:drop-shadow(0 0 30px #00bfff);z-index:0}
+  .phone svg{width:100%;height:auto}
+  .tag{position:fixed;top:22px;left:50%;transform:translateX(-50%);font:600 11px/1.2 Arial,sans-serif;letter-spacing:1.4px;color:#a8b7c4;border:1px solid #263541;border-radius:20px;padding:9px 14px;background:#0b1118cc;white-space:nowrap}
+  .wrap{position:relative;z-index:2;width:min(92vw,760px);height:min(72vh,590px);display:flex;flex-direction:column;border:1px solid rgba(0,210,255,.3);border-radius:16px;background:rgba(3,9,14,.82);box-shadow:0 0 50px #007b9a24,inset 0 0 35px #007b9a0b;overflow:hidden}
+  .bar{height:39px;flex:none;border-bottom:1px solid #1b3540;display:flex;align-items:center;padding:0 14px;gap:7px;color:#7794a1;font-size:11px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#20d6e8;box-shadow:0 0 8px #20d6e8}
+  .bar span:last-child{margin-left:auto}
+  #terminal{padding:18px 19px;overflow:hidden;flex:1;color:#8ce9c7;font-size:clamp(10px,2.4vw,13px);line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 0 7px #00d9a333}
+  .line{display:block;min-height:1.7em}
+  .dim{color:#648b9c}.blue{color:#55cfff}.white{color:#eafaff}.warn{color:#ffdc75}
+  .cursor{display:inline-block;width:7px;height:1em;background:#8ce9c7;vertical-align:-2px;animation:blink .7s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .result{position:absolute;inset:39px 0 0;display:grid;place-items:center;padding:25px;text-align:center;background:rgba(3,8,13,.96);opacity:0;pointer-events:none;transition:opacity .8s ease}
+  .result.show{opacity:1}
+  .result p{margin:0;color:#f2fbff;font:800 clamp(22px,5vw,39px)/1.25 Arial,sans-serif;letter-spacing:.2px;text-shadow:0 0 22px #00bfff80;animation:pop .7s ease both}
+  @keyframes pop{from{transform:scale(.88);filter:blur(8px);opacity:0}to{transform:scale(1);filter:blur(0);opacity:1}}
+  .scan{position:fixed;inset:0;pointer-events:none;z-index:5;background:repeating-linear-gradient(transparent 0 3px,rgba(0,0,0,.13) 4px);opacity:.3}
+  @media(max-width:500px){.wrap{height:76vh}.phone{width:65vw}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="phone" aria-hidden="true">
+<svg viewBox="0 0 220 430" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <rect x="17" y="5" width="186" height="420" rx="31" stroke="#55DFFF" stroke-width="8"/>
+ <rect x="27" y="17" width="166" height="396" rx="23" stroke="#55DFFF" stroke-width="2"/>
+ <rect x="77" y="25" width="66" height="7" rx="3.5" fill="#55DFFF"/>
+ <circle cx="110" cy="391" r="10" stroke="#55DFFF" stroke-width="2"/>
+ <path d="M75 175L110 140L145 175L110 210L75 175Z" stroke="#55DFFF" stroke-width="3"/>
+ <path d="M110 140V210M75 175H145" stroke="#55DFFF" stroke-width="2"/>
+</svg>
+</div>
+<div class="tag">TikTok • ВИДЕО РАНДОМНОЕ</div>
+<main class="wrap">
+ <div class="bar"><i class="dot"></i><span>secure-terminal://session</span><span>LIVE</span></div>
+ <div id="terminal" aria-live="polite"></div>
+ <div class="result" id="result"><p>Ваш IP был успешно украден</p></div>
+</main>
+<div class="scan"></div>
+<script>
+const terminal=document.getElementById('terminal');
+const result=document.getElementById('result');
+const lines=[
+ ['dim','> Инициализация сессии...'],
+ ['blue','[SYS] Подключение к узлу 0x7F3A'],
+ ['','λ(t) = ∫₀∞ e⁻ˣ · sin(ωt) dx'],
+ ['','0x4A2F : 0x00FF : 0x19C7 : 0xB02D'],
+ ['blue','[SCAN] Анализ цифрового пространства'],
+ ['','Σ(n=1→∞) 1/n² = π²/6'],
+ ['','f(x) = (x² + 3x + 2) / (x − 1)'],
+ ['warn','[!] Синхронизация потока данных...'],
+ ['','10110101 01001010 11100010 00110101'],
+ ['','∂²ψ/∂t² − c²∇²ψ = 0'],
+ ['blue','[SYS] Проверка виртуального канала'],
+ ['','hash = SHA256(session + nonce + time)'],
+ ['','0xA9C1 → 0x7B20 → 0xFF03 → 0x19DA'],
+ ['warn','[!] Завершение последовательности...'],
+ ['white','> SESSION COMPLETE_']
+];
+let i=0;
+function addLine(){
+ if(i>=lines.length){
+   setTimeout(()=>result.classList.add('show'),700);
+   return;
+ }
+ const [cls,txt]=lines[i++];
+ const el=document.createElement('span');
+ el.className='line '+cls;
+ el.textContent=txt;
+ terminal.appendChild(el);
+ terminal.scrollTop=terminal.scrollHeight;
+ setTimeout(addLine, i<5?380:260);
+}
+setTimeout(addLine,500);
+</script>
+</body>
+</html>
